@@ -18,8 +18,8 @@
 #pragma once
 
 
-#define GIMP_ACRONYM \
-  _("GIMP")
+/* The name shown in the interface. */
+#define GIMP_ACRONYM "PIMP"
 
 #define GIMP_NAME \
   _("GNU Image Manipulation Program")

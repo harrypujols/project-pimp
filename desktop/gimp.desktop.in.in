@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=GNU Image Manipulation Program
+Name=PIMP
 GenericName=Image Editor
 Comment=Create images and edit photographs
 # TRANSLATORS: Search terms to find this application.
@@ -13,7 +13,7 @@ Comment=Create images and edit photographs
 Keywords=GIMP;graphic;design;illustration;painting;
 Exec=@GIMP_COMMAND@ %U
 TryExec=gimp-@GIMP_APP_VERSION@
-Icon=gimp
+Icon=pimp
 Terminal=false
 Categories=Graphics;2DGraphics;RasterGraphics;GTK;
 StartupNotify=true

@@ -839,7 +839,7 @@ main (int    argc,
 
   gimp_init_i18n ();
 
-  g_set_application_name (GIMP_NAME);
+  g_set_application_name (GIMP_ACRONYM);
 
 #ifdef G_OS_WIN32
   argv = g_win32_get_command_line ();

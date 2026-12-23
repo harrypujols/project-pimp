@@ -275,11 +275,11 @@ about_dialog_create (Gimp           *gimp,
       widget = g_object_new (GTK_TYPE_ABOUT_DIALOG,
                              "role",               "gimp-about",
                              "window-position",    GTK_WIN_POS_CENTER,
-                             "title",              _("About GIMP"),
+                             "title",              _("About PIMP"),
                              "program-name",       GIMP_ACRONYM,
                              "version",            version,
                              "copyright",          copyright,
-                             "comments",           GIMP_NAME,
+                             "comments",           _("Based on GIMP, the GNU Image Manipulation Program"),
                              "license",            GIMP_LICENSE,
                              "wrap-license",       TRUE,
                              "logo",               pixbuf,
@@ -452,20 +452,15 @@ about_dialog_load_logo (void)
   GFile        *file;
   GInputStream *input;
 
-  file = gimp_data_directory_file ("images",
-#ifdef GIMP_UNSTABLE
-                                   "gimp-devel-logo.png",
-#else
-                                   "gimp-logo.png",
-#endif
-                                   NULL);
+  file = gimp_data_directory_file ("images", "pimp-logo.svg", NULL);
 
   input = G_INPUT_STREAM (g_file_read (file, NULL, NULL));
   g_object_unref (file);
 
   if (input)
     {
-      pixbuf = gdk_pixbuf_new_from_stream (input, NULL, NULL);
+      pixbuf = gdk_pixbuf_new_from_stream_at_scale (input, 128, 128, TRUE,
+                                                    NULL, NULL);
       g_object_unref (input);
     }
 

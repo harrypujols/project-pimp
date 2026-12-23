@@ -299,7 +299,8 @@ gimp_widgets_init (GimpHelpFunc           standard_help_func,
                    GimpEnsureModulesFunc  ensure_modules_func,
                    const gchar           *test_base_dir)
 {
-  GList       *icons   = NULL;
+  const gint   icon_sizes[] = { 16, 24, 32, 48, 64, 96, 128, 160, 192, 256 };
+  GList       *icons        = NULL;
   const gchar *cat_dir;
   gchar       *base_dir;
   gchar       *path;
@@ -342,81 +343,21 @@ gimp_widgets_init (GimpHelpFunc           standard_help_func,
    * then the application icon is dependant to the theme and for now at
    * least, we want the installed icon.
    */
-  path   = g_build_filename (base_dir, "16x16", cat_dir, "gimp.png", NULL);
-  pixbuf = gdk_pixbuf_new_from_file (path, &error);
-  if (pixbuf)
-    icons = g_list_prepend (icons, pixbuf);
-  else
-    g_printerr ("Application icon missing: %s (%s)\n", path, error->message);
-  g_clear_error (&error);
-  g_free (path);
-
-  path   = g_build_filename (base_dir, "32x32", cat_dir, "gimp.png", NULL);
-  pixbuf = gdk_pixbuf_new_from_file (path, &error);
-  if (pixbuf)
-    icons = g_list_prepend (icons, pixbuf);
-  else
-    g_printerr ("Application icon missing: %s (%s)\n", path, error->message);
-  g_clear_error (&error);
-  g_free (path);
-
-  path   = g_build_filename (base_dir, "48x48", cat_dir, "gimp.png", NULL);
-  pixbuf = gdk_pixbuf_new_from_file (path, &error);
-  if (pixbuf)
-    icons = g_list_prepend (icons, pixbuf);
-  else
-    g_printerr ("Application icon missing: %s (%s)\n", path, error->message);
-  g_clear_error (&error);
-  g_free (path);
-
-  path   = g_build_filename (base_dir, "64x64", cat_dir, "gimp.png", NULL);
-  pixbuf = gdk_pixbuf_new_from_file (path, &error);
-  if (pixbuf)
-    icons = g_list_prepend (icons, pixbuf);
-  else
-    g_printerr ("Application icon missing: %s (%s)\n", path, error->message);
-  g_clear_error (&error);
-  g_free (path);
-
-  path   = g_build_filename (base_dir, "scalable", cat_dir, "gimp.svg", NULL);
-  pixbuf = gdk_pixbuf_new_from_file_at_size (path, 128, 128, &error);
-  if (pixbuf)
+  path = g_build_filename (base_dir, "scalable", cat_dir, "pimp.svg", NULL);
+  for (gint i = 0; i < G_N_ELEMENTS (icon_sizes); i++)
     {
-      /* Various common sizes from the same SVG. Why I go into such
-       * exhaustive list of sizes is that nowadays desktops/OSes use
-       * quite big icon sizes and in some cases, when they don't find
-       * the right one, GTK may render quite ugly resized/skewed image.
-       */
-      icons = g_list_prepend (icons, pixbuf);
+      pixbuf = gdk_pixbuf_new_from_file_at_size (path,
+                                                 icon_sizes[i], icon_sizes[i],
+                                                 &error);
+      if (! pixbuf)
+        {
+          g_printerr ("Application icon missing: %s (%s)\n", path, error->message);
+          g_clear_error (&error);
+          break;
+        }
 
-      pixbuf = gdk_pixbuf_new_from_file_at_size (path, 144, 144, NULL);
-      icons = g_list_prepend (icons, pixbuf);
-
-      pixbuf = gdk_pixbuf_new_from_file_at_size (path, 160, 160, NULL);
-      icons = g_list_prepend (icons, pixbuf);
-
-      pixbuf = gdk_pixbuf_new_from_file_at_size (path, 176, 176, NULL);
-      icons = g_list_prepend (icons, pixbuf);
-
-      pixbuf = gdk_pixbuf_new_from_file_at_size (path, 192, 192, NULL);
-      icons = g_list_prepend (icons, pixbuf);
-
-      pixbuf = gdk_pixbuf_new_from_file_at_size (path, 224, 224, NULL);
       icons = g_list_prepend (icons, pixbuf);
     }
-  else
-    {
-      g_printerr ("Application icon missing: %s (%s)\n", path, error->message);
-      g_clear_error (&error);
-    }
-  g_free (path);
-
-  path   = g_build_filename (base_dir, "256x256", cat_dir, "gimp.png", NULL);
-  pixbuf = gdk_pixbuf_new_from_file (path, &error);
-  if (pixbuf)
-    icons = g_list_prepend (icons, pixbuf);
-  else
-    g_printerr ("Application icon missing: %s\n", path);
   g_free (path);
 
   gtk_window_set_default_icon_list (icons);

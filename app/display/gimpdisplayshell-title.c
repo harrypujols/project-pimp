@@ -117,7 +117,7 @@ gimp_display_shell_update_title_idle (gpointer data)
   else
     {
       g_object_set (shell,
-                    "title",  GIMP_NAME,
+                    "title",  GIMP_ACRONYM,
                     "status", " ",
                     NULL);
     }
