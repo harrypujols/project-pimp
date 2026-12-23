@@ -1,0 +1,261 @@
+/* PIMP: a flat, dark, Photopea-style theme.
+ *
+ * Colours come first, then GIMP's own Default theme is imported (build.py
+ * copies it into base/ from this repository's themes/ directory, so it keeps
+ * up with upstream), then the overrides that make it look like PIMP.
+ */
+
+/* Text */
+@define-color fg-color               rgb(221,221,221);
+@define-color dimmed-fg-color        rgb(170,170,170);
+@define-color disabled-fg-color      rgb(128,128,128);
+@define-color disabled-button-color  rgb(112,112,112);
+
+/* Surfaces: panels are mid grey, the canvas and fields are darker */
+@define-color bg-color               rgb(71,71,71);
+@define-color canvas-color           rgb(38,38,38);
+@define-color hover-color            rgb(92,92,92);
+@define-color widget-bg-color        rgb(56,56,56);
+@define-color selected-color         rgb(48,48,48);
+@define-color extreme-bg-color       rgb(56,56,56);
+@define-color extreme-selected-color rgb(100,100,100);
+
+/* Lines */
+@define-color border-color           rgb(43,43,43);
+@define-color strong-border-color    rgb(50,50,50);
+@define-color stronger-border-color  rgb(90,90,90);
+@define-color edge-border-color      rgb(43,43,43);
+
+@define-color scrollbar-slider-color rgb(112,112,112);
+@define-color scrollbar-trough-color rgb(60,60,60);
+@define-color ruler-color            rgb(60,60,60);
+
+/* The one accent: focus, progress and default buttons */
+@define-color accent-color           rgb(43,124,211);
+
+@import url("base/Default/common-dark.css");
+
+* {
+  -GimpToolPalette-tool-icon-size: large-toolbar;
+  -GimpDockable-content-border:    4;
+  -GimpEditor-button-spacing:      0;
+}
+
+window, dialog {
+  font-size: 9.5pt;
+}
+
+/* ---- No mascot on the empty canvas -------------------------------------
+ * GIMP paints Wilber's outline in the canvas text colour at 15% opacity.
+ * Making the text colour equal to the canvas colour makes him vanish.
+ */
+GimpDisplayShell {
+  background-color: @canvas-color;
+}
+#gimp-canvas {
+  color: @canvas-color;
+}
+
+/* ---- Menu bar and menus ------------------------------------------------ */
+menubar {
+  box-shadow: 0 -1px @border-color inset;
+}
+menubar > menuitem {
+  padding: 4px 9px;
+}
+menubar > menuitem:hover {
+  background-color: @hover-color;
+  box-shadow: none;
+}
+menu, .context-menu {
+  background-color: rgb(56,56,56);
+  border: 1px solid @border-color;
+  padding: 3px 0;
+}
+menu menuitem {
+  background-color: transparent;
+  padding: 4px 10px;
+}
+/* A submenu is a CSS descendant of the item that opened it, so only style
+ * direct children here or the whole submenu lights up. */
+menuitem *:hover {
+  background-color: transparent;
+}
+menu menuitem:hover {
+  background-color: @accent-color;
+}
+menu menuitem:hover > label,
+menu menuitem:hover > box > label,
+menu menuitem:hover > arrow {
+  color: white;
+}
+menu menuitem:disabled:hover {
+  background-color: transparent;
+}
+menu menuitem:disabled:hover > label,
+menu menuitem:disabled:hover > box > label {
+  color: @disabled-fg-color;
+}
+menu separator {
+  background-color: @stronger-border-color;
+  margin: 3px 0;
+}
+
+/* ---- Panels: text tabs that join the panel below ----------------------- */
+notebook header {
+  background-color: @widget-bg-color;
+  border-bottom: none;
+  padding: 0;
+}
+notebook header tabs {
+  margin: 0;
+}
+notebook header tabs tab,
+GimpDock notebook tab {
+  background-color: transparent;
+  border: none;
+  border-right: 1px solid @border-color;
+  border-radius: 0;
+  color: @dimmed-fg-color;
+  margin: 0;
+  min-height: 24px;
+  padding: 1px 9px;
+}
+notebook header tabs tab label {
+  color: @dimmed-fg-color;
+}
+notebook header tabs tab:hover {
+  background-color: @strong-border-color;
+}
+notebook header tabs tab:checked {
+  background-color: @bg-color;
+  box-shadow: none;
+}
+notebook header tabs tab:checked label {
+  color: @fg-color;
+}
+
+paned separator {
+  background-color: @border-color;
+  background-image: none;
+  min-width: 3px;
+  min-height: 3px;
+}
+paned.horizontal > separator,
+paned.vertical > separator {
+  background-image: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* ---- Toolbox ----------------------------------------------------------- */
+toolbutton button,
+toolbutton button.flat {
+  border: none;
+  border-radius: 3px;
+  padding: 4px 5px;
+}
+toolbutton button.flat:hover {
+  background: @hover-color;
+  border: none;
+}
+toolbutton button.flat:checked,
+toolbutton button.flat:checked:hover {
+  background: rgb(43,43,43);
+  color: white;
+}
+
+/* ---- Controls ---------------------------------------------------------- */
+button, button:not(.flat) {
+  border-radius: 3px;
+  box-shadow: none;
+}
+.text-button {
+  background-color: rgb(94,94,94);
+}
+.text-button:hover {
+  background-color: rgb(108,108,108);
+}
+.text-button:disabled {
+  background-color: @bg-color;
+}
+button.default, button.suggested-action {
+  background-color: @accent-color;
+  border: 1px solid @accent-color;
+  color: white;
+}
+button.default:disabled, button.suggested-action:disabled {
+  background-color: @bg-color;
+  border-color: @stronger-border-color;
+  color: @disabled-button-color;
+}
+.text-button.link, .text-button.link:hover {
+  background-color: transparent;
+  color: rgb(124,182,242);
+}
+entry, spinbutton, combobox button {
+  border-radius: 3px;
+}
+entry:focus, entry:focus-within {
+  box-shadow: 0 0 0 1px @accent-color inset;
+}
+entry selection, textview text selection, .view selection {
+  background-color: @accent-color;
+  color: white;
+}
+progressbar trough progress {
+  background-color: @accent-color;
+}
+switch:checked {
+  background-color: @accent-color;
+}
+
+/* Sliders are flat bars */
+GimpSpinScale {
+  border-radius: 3px;
+  box-shadow: none;
+}
+GimpSpinScale entry {
+  border-radius: 3px 0 0 3px;
+}
+GimpSpinScale entry progress {
+  background-color: rgb(98,98,98);
+  border-radius: 2px 0 0 2px;
+}
+GimpSpinScale button {
+  box-shadow: none;
+}
+GimpSpinScale button:nth-child(odd) {
+  border-radius: 0 3px 3px 0;
+}
+scale contents trough highlight {
+  background-color: @accent-color;
+  border-color: @accent-color;
+}
+
+/* ---- Lists (layers, channels, history...) ------------------------------ */
+.view, treeview.view {
+  background-color: @bg-color;
+}
+.view:hover {
+  background-color: rgb(78,78,78);
+}
+.view:selected, treeview.view:selected,
+.view row:selected {
+  background-color: rgb(104,104,104);
+  color: white;
+}
+
+/* ---- Thin, quiet scroll bars ------------------------------------------- */
+scrollbar, scrollbar trough {
+  background-color: @scrollbar-trough-color;
+  border: none;
+}
+scrollbar slider {
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+scrollbar slider:hover {
+  background-color: rgb(140,140,140);
+}

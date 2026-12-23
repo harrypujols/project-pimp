@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>org.pimp.skin</id>
+  <extends>org.gimp.GIMP</extends>
+  <name>PIMP</name>
+  <summary>A flat, dark, Photopea-style skin</summary>
+  <description>
+    <p>Restyles the whole interface, replaces the tool icons and swaps the
+    mascot, application icon and splash screen for PIMP's own.</p>
+  </description>
+  <url type="homepage">https://github.com/harrypujols/project-pimp</url>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0+</project_license>
+  <releases>
+    <release version="0.1.0" date="2026-12-23"/>
+  </releases>
+  <requires>
+    <id version="3.2.0" compare="ge">org.gimp.GIMP</id>
+  </requires>
+  <custom>
+    <value key="GIMP::theme-path">theme</value>
+    <value key="GIMP::splash-path">splashes</value>
+  </custom>
+</component>
