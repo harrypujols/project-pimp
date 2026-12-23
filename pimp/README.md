@@ -8,7 +8,7 @@ It works on a normal GIMP 3.2 or later, without modifying GIMP itself.
 
 ## Install
 
-Download PIMP Setup for Windows, macOS or Linux from
+Download PIMP Setup for Windows or Linux (macOS is coming soon) from
 <https://harrypujols.github.io/project-pimp/>, close GIMP, and choose
 Install PIMP. Remove PIMP in the same window puts your settings back.
 

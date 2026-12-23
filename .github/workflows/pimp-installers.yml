@@ -19,11 +19,9 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, name: Windows,   installer: 'pimp/dist/app/PIMP Setup.exe' }
-          - { os: macos-26,       name: macOS-arm, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
-          - { os: macos-15-intel, name: macOS-x86, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
           - { os: ubuntu-22.04,   name: Linux,     installer: 'pimp/dist/app/PIMP Setup' }
     runs-on: ${{ matrix.os }}
-    steps:
+    steps: &build-steps
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
@@ -39,6 +37,19 @@ jobs:
             pimp/dist/*.dmg
             pimp/dist/*.tar.gz
           if-no-files-found: error
+
+  # Kept apart from the release because GitHub often has no Mac free. To release
+  # for macOS again, delete the 'if' line and add build-mac to the release's needs.
+  build-mac:
+    if: github.ref_type != 'tag'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-26,       name: macOS-arm, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
+          - { os: macos-15-intel, name: macOS-x86, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
+    runs-on: ${{ matrix.os }}
+    steps: *build-steps
 
   release:
     if: startsWith(github.ref, 'refs/tags/pimp-v')

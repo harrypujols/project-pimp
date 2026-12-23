@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PIMP: a new look for GIMP</title>
-<meta name="description" content="A free skin that gives GIMP a flat, dark, Photopea-style interface. For Windows, macOS and Linux.">
+<meta name="description" content="A free skin that gives GIMP a flat, dark, Photopea-style interface. For Windows and Linux, with macOS coming soon.">
 <link rel="icon" href="site/icon.svg">
 <style>
 @font-face { font-family: Gabarito; src: url(site/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -104,9 +104,8 @@ footer p + p { margin-top: 10px; }
         </tr>
         <tr>
           <th scope="row">macOS</th>
-          <td><a href="https://github.com/harrypujols/project-pimp/releases/latest/download/PIMP-Setup-macOS-Apple-Silicon.dmg">Download for Apple silicon</a>
-              <a href="https://github.com/harrypujols/project-pimp/releases/latest/download/PIMP-Setup-macOS-Intel.dmg">Download for Intel</a></td>
-          <td>If macOS blocks it, open System Settings, then Privacy &amp; Security, and choose Open Anyway.</td>
+          <td><strong>Coming soon</strong></td>
+          <td>The macOS installers are not ready yet. If you have Python 3.8 or later, you can use the Python script below.</td>
         </tr>
         <tr>
           <th scope="row">Linux</th>
@@ -115,7 +114,7 @@ footer p + p { margin-top: 10px; }
           <td>Extract the archive and open PIMP Setup. It finds GIMP from your distribution, Flatpak or Snap.</td>
         </tr>
       </table>
-      <p style="margin-top:24px;max-width:44em">Windows and macOS show those warnings because the installers are not signed with a paid developer certificate. You can <a href="https://github.com/harrypujols/project-pimp/tree/rebrand/pimp">read the source</a> first.</p>
+      <p style="margin-top:24px;max-width:44em">Windows shows that warning because the installer is not signed with a paid developer certificate. You can <a href="https://github.com/harrypujols/project-pimp/tree/rebrand/pimp">read the source</a> first.</p>
     </div>
   </section>
 
@@ -143,14 +142,12 @@ footer p + p { margin-top: 10px; }
   const box = document.getElementById("compare"), range = box.querySelector("input");
   range.addEventListener("input", () => box.style.setProperty("--at", range.value + "%"));
 
-  // Point the main button at the visitor's system. Browsers do not say which
-  // chip a Mac has, and phones cannot run GIMP, so those go to the full list.
+  // Point the main button at the visitor's system. There is no macOS installer
+  // yet, and phones cannot run GIMP, so those go to the full list.
   const ua = navigator.userAgent, get = document.getElementById("get");
   const base = "https://github.com/harrypujols/project-pimp/releases/latest/download/";
   if (/Windows/.test(ua)) {
     get.href = base + "PIMP-Setup-Windows.exe"; get.textContent = "Download for Windows";
-  } else if (/Macintosh/.test(ua) && navigator.maxTouchPoints < 2) {
-    get.textContent = "Download for macOS";
   } else if (/Linux x86_64/.test(ua) && !/Android/.test(ua)) {
     get.href = base + "PIMP-Setup-Linux.tar.gz"; get.textContent = "Download for Linux";
   }
