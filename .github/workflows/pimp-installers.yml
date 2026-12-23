@@ -1,0 +1,61 @@
+name: PIMP installers
+
+# Builds and tests the installers on every change. A tag such as pimp-v0.1.0
+# also publishes them as a release, which is where the download page links.
+on:
+  push:
+    branches: [rebrand]
+    tags: ['pimp-v*']
+    paths: ['pimp/**', 'themes/**', '.github/workflows/pimp-installers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: Windows,   installer: 'pimp/dist/app/PIMP Setup.exe' }
+          - { os: macos-15,       name: macOS-arm, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
+          - { os: macos-15-intel, name: macOS-x86, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
+          - { os: ubuntu-22.04,   name: Linux,     installer: 'pimp/dist/app/PIMP Setup' }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pyinstaller pillow
+      - run: python pimp/build.py --app
+      - run: python pimp/tools/smoke_test.py "${{ matrix.installer }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-${{ matrix.name }}
+          path: |
+            pimp/dist/*.exe
+            pimp/dist/*.dmg
+            pimp/dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/pimp-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 pimp/build.py
+      - uses: actions/download-artifact@v8
+        with:
+          path: installers
+          merge-multiple: true
+      - run: >
+          gh release create "$GITHUB_REF_NAME" installers/* pimp/dist/PIMP-Setup-Script.zip
+          --verify-tag --title "PIMP ${GITHUB_REF_NAME#pimp-v}"
+          --notes "Installers for the PIMP skin. Needs GIMP 3.2 or later."
+        env:
+          GH_TOKEN: ${{ github.token }}

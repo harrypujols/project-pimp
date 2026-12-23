@@ -56,14 +56,19 @@ def find_config_dirs():
 
 
 def gimp_running():
+    # A packaged installer must not pass its own bundled libraries on to `ps`
+    env = {k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}
+    windows = sys.platform == "win32"
+    command = ["tasklist"] if windows else ["ps", "-A", "-o", "comm="]
     try:
-        if sys.platform == "win32":
-            out = subprocess.run(["tasklist"], capture_output=True, text=True).stdout
-            return re.search(r"^gimp(-\d[\d.]*)?\.exe", out, re.M | re.I) is not None
-        out = subprocess.run(["ps", "-A", "-o", "comm="], capture_output=True, text=True).stdout
-        return any(re.fullmatch(r"gimp(-\d[\d.]*)?", Path(c.strip()).name) for c in out.splitlines())
+        out = subprocess.run(command, capture_output=True, text=True, errors="replace", env=env,
+                             stdin=subprocess.DEVNULL,
+                             creationflags=subprocess.CREATE_NO_WINDOW if windows else 0).stdout
     except OSError:
         return False
+    if windows:
+        return re.search(r"^gimp(-\d[\d.]*)?\.exe", out, re.M | re.I) is not None
+    return any(re.fullmatch(r"gimp(-\d[\d.]*)?", Path(c.strip()).name) for c in out.splitlines())
 
 
 # --- GIMP's settings files are lists of (name value) expressions -----------
@@ -253,32 +258,47 @@ def remove_launcher():
     (data_home() / "icons/hicolor/scalable/apps/pimp.svg").unlink(missing_ok=True)
 
 
+class InstallError(Exception):
+    """Something the user has to sort out first; the message says what."""
+
+
+def run(remove=False, layout=True, config_dir=None):
+    """Install or remove the skin. Returns the settings folders it changed."""
+    if gimp_running():
+        raise InstallError("GIMP is running. Close it first, then try again.")
+    if config_dir and not config_dir.is_dir():
+        raise InstallError(f"No such folder: {config_dir}")
+    configs = [config_dir] if config_dir else find_config_dirs()
+    if not configs:
+        raise InstallError("No GIMP 3.2 (or later) settings found. "
+                           "Start GIMP once, close it, then try again.")
+    if remove:
+        changed = [c for c in configs if uninstall(c)]
+    else:
+        for config in configs:
+            install(config, layout)
+        changed = configs
+    if sys.platform.startswith("linux"):
+        remove_launcher() if remove else install_launcher()
+    return changed
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Install the PIMP skin for GIMP 3.")
+    ap = argparse.ArgumentParser(description="Install the PIMP skin for GIMP 3.2 and later.")
     ap.add_argument("--uninstall", action="store_true", help="remove the skin and restore your settings")
     ap.add_argument("--skin-only", action="store_true", help="leave your panel layout and toolbox order alone")
     ap.add_argument("--config-dir", type=Path, help="GIMP settings folder (found automatically by default)")
     args = ap.parse_args()
-
-    if gimp_running():
-        sys.exit("GIMP is running. Close it first, then run this again.")
-    if args.config_dir and not args.config_dir.is_dir():
-        sys.exit(f"No such folder: {args.config_dir}")
-    configs = [args.config_dir] if args.config_dir else find_config_dirs()
-    if not configs:
-        sys.exit("No GIMP 3.2 (or later) settings folder found. Start GIMP once, close it, then run this again.")
-
-    linux = sys.platform.startswith("linux")
-    for config in configs:
-        if args.uninstall:
-            print(("Removed from " if uninstall(config) else "Not installed in ") + str(config))
-        else:
-            install(config, layout=not args.skin_only)
-            print(f"Installed in {config}")
-    if linux:
-        remove_launcher() if args.uninstall else install_launcher()
+    try:
+        changed = run(args.uninstall, not args.skin_only, args.config_dir)
+    except InstallError as e:
+        sys.exit(str(e))
+    for config in changed:
+        print(("Removed from " if args.uninstall else "Installed in ") + str(config))
     if not args.uninstall:
-        print("Start GIMP to see it. Undo with: python3 install.py --uninstall")
+        print("Start GIMP to see it. To undo, run this again with --uninstall")
+    elif not changed:
+        print("PIMP is not installed.")
 
 
 if __name__ == "__main__":
