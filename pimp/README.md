@@ -29,11 +29,9 @@ Add `--skin-only` to keep your own panel layout and toolbox order.
 The installers are built and tested by GitHub Actions
 (`.github/workflows/pimp-installers.yml`) on every change to `rebrand`. To
 publish them, update the version in `extension/org.pimp.skin.metainfo.xml` and
-push a tag:
-
-```bash
-git tag pimp-v0.1.0 && git push origin pimp-v0.1.0
-```
+create a release on GitHub from `rebrand` with a tag such as `pimp-v0.1.0`.
+The installers are added to it a few minutes later. Pushing the tag with git
+works too.
 
 The download page is `docs/index.html`. It is served by GitHub Pages from the
 `rebrand` branch, `/docs` folder, and always links to the latest release.

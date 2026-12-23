@@ -64,9 +64,13 @@ jobs:
         with:
           path: installers
           merge-multiple: true
-      - run: >
-          gh release create "$GITHUB_REF_NAME" installers/* pimp/dist/PIMP-Setup-Script.zip
-          --verify-tag --title "PIMP ${GITHUB_REF_NAME#pimp-v}"
-          --notes "Installers for the PIMP skin. Needs GIMP 3.2 or later."
+      # The release already exists if the tag was made with GitHub's release form.
+      - run: |
+          gh release view "$GITHUB_REF_NAME" ||
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+              --title "PIMP ${GITHUB_REF_NAME#pimp-v}" \
+              --notes "Installers for the PIMP skin. Needs GIMP 3.2 or later."
+          gh release upload "$GITHUB_REF_NAME" installers/* pimp/dist/PIMP-Setup-Script.zip --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
         env:
           GH_TOKEN: ${{ github.token }}
