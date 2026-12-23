@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, name: Windows,   installer: 'pimp/dist/app/PIMP Setup.exe' }
-          - { os: macos-15,       name: macOS-arm, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
+          - { os: macos-26,       name: macOS-arm, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
           - { os: macos-15-intel, name: macOS-x86, installer: 'pimp/dist/app/PIMP Setup.app/Contents/MacOS/PIMP Setup' }
           - { os: ubuntu-22.04,   name: Linux,     installer: 'pimp/dist/app/PIMP Setup' }
     runs-on: ${{ matrix.os }}
