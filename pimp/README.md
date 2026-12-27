@@ -9,7 +9,7 @@ It works on a normal GIMP 3.2 or later, without modifying GIMP itself.
 ## Install
 
 Download PIMP Setup for Windows or Linux (macOS is coming soon) from
-<https://harrypujols.github.io/project-pimp/>, close GIMP, and choose
+<https://harrypujols.com/project-pimp/>, close GIMP, and choose
 Install PIMP. Remove PIMP in the same window puts your settings back.
 
 From this repository, with Python 3.8 or later:
