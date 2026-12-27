@@ -3,7 +3,7 @@
   <id>org.pimp.skin</id>
   <extends>org.gimp.GIMP</extends>
   <name>PIMP</name>
-  <summary>A flat, dark, Photopea-style skin</summary>
+  <summary>A cleaner, more professional look for GIMP</summary>
   <description>
     <p>Restyles the whole interface, replaces the tool icons and swaps the
     mascot, application icon and splash screen for PIMP's own.</p>

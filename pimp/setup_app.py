@@ -30,7 +30,7 @@ class Setup(tk.Tk):
                  bg=PANEL, fg=DIM, anchor="w").grid(row=1, column=1, sticky="nw")
 
         self.layout = tk.BooleanVar(value=True)
-        tk.Checkbutton(self, text="Also arrange the panels and toolbox like Photopea", variable=self.layout,
+        tk.Checkbutton(self, text="Also rearrange the panels and toolbox", variable=self.layout,
                        bg=PANEL, fg=TEXT, selectcolor=FIELD, activebackground=PANEL, activeforeground=TEXT,
                        highlightthickness=0, bd=0).grid(row=2, column=0, columnspan=2, sticky="w", pady=(24, 18))
 

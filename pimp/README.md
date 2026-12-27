@@ -1,7 +1,7 @@
 # PIMP
 
-A skin for GIMP 3 that makes it look like Photopea: flat grey panels, a dark
-canvas, a slim one-column toolbox, text tabs and a blue accent. It also swaps
+A redesign of GIMP 3's interface that makes it cleaner and more professional
+looking: flat grey panels, a dark canvas, a slim one-column toolbox, text tabs and a blue accent. It also swaps
 GIMP's mascot, icons and splash screen for PIMP's own.
 
 It works on a normal GIMP 3.2 or later, without modifying GIMP itself.
@@ -67,4 +67,4 @@ version starts. The copyright and licence notices are GIMP's and must stay.
 The theme is layered over GIMP's own from `../themes`, so upstream theme fixes
 carry over. Icons that PIMP does not draw fall back to GIMP's.
 
-The look follows Photopea but no artwork is copied from it, Photoshop or GIMP.
+PIMP's artwork is original.
