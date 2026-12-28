@@ -39,7 +39,7 @@ jobs:
           if-no-files-found: error
 
   # GitHub often has no Mac free, so a release does not wait for these. It uses
-  # the newest macOS installer that was built and tested on the rebrand branch.
+  # the newest macOS installers that were built and tested on the rebrand branch.
   build-mac:
     if: github.ref_type != 'tag'
     strategy:
@@ -65,16 +65,23 @@ jobs:
         with:
           path: installers
           merge-multiple: true
-      - name: Get the newest tested macOS installer
+      - name: Get the newest tested macOS installers
         run: |
-          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=installer-macOS-x86&per_page=100" --jq '
-            [.artifacts[] | select(.expired | not)
-             | select(.workflow_run.head_branch == "rebrand")
-             | select(.workflow_run.head_repository_id == .workflow_run.repository_id)]
-            | sort_by(.created_at) | last | .id // empty')
-          test -n "$id"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > mac.zip
-          unzip -j mac.zip '*.dmg' -d installers
+          fetch() {   # the artifact names that hold one kind of installer
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" | jq -r --arg names "$*" '
+              [.artifacts[] | select(.expired | not)
+               | select(.name | IN($names | split(" ")[]))
+               | select(.workflow_run.head_branch == "rebrand")
+               | select(.workflow_run.head_repository_id == .workflow_run.repository_id)]
+              | sort_by(.created_at) | last | .id // empty')
+            test -n "$id"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > mac.zip
+            unzip -j mac.zip '*.dmg' -d installers
+          }
+          fetch installer-macOS-x86
+          fetch installer-macOS-arm installer-macos-26 installer-macos-15
+          test -f installers/PIMP-Setup-macOS-Intel.dmg
+          test -f installers/PIMP-Setup-macOS-Apple-Silicon.dmg
         env:
           GH_TOKEN: ${{ github.token }}
       # The release already exists if the tag was made with GitHub's release form.
